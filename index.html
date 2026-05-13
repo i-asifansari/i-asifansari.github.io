@@ -1,19 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Asif Nazir Ansari – Senior QA Engineer & SDET. 4+ years in Playwright automation, AI/LLM testing, and SaaS quality engineering.">
+<meta name="description" content="Asif Nazir Ansari – Senior QA Engineer & SDET. 5.5+ years in Playwright automation, AI/LLM testing, and SaaS quality engineering.">
 <meta property="og:title" content="Asif Nazir Ansari – Senior QA Engineer & SDET">
 <meta property="og:description" content="Playwright automation, AI/LLM testing, FinTech SaaS quality engineering">
-<title>Asif Nazir Ansari · Senior QA Engineer & SDET</title>
+<title>Asif Nazir Ansari · Senior QA Automation Engineer & SDET</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070A0F'/%3E%3Cg fill='none' stroke='%2300D97E' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='10'/%3E%3Cellipse cx='16' cy='16' rx='5' ry='10'/%3E%3Cpath d='M6 16h20'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ===== RESET & BASE ===== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-:root {
+
+/* ===== DARK THEME (default) ===== */
+:root,
+[data-theme="dark"] {
   --bg: #070A0F;
   --bg2: #0C1018;
   --bg3: #111823;
@@ -26,7 +29,30 @@
   --muted: #64748B;
   --border: rgba(255,255,255,0.07);
   --card: rgba(255,255,255,0.03);
+  --nav-bg: rgba(7,10,15,0.88);
+  --grid-line: rgba(0,217,126,0.015);
+  --shadow: 0 8px 32px rgba(0,0,0,0.5);
 }
+
+/* ===== LIGHT THEME ===== */
+[data-theme="light"] {
+  --bg: #F4F7F2;
+  --bg2: #EAEFE7;
+  --bg3: #FFFFFF;
+  --accent: #00A85F;
+  --accent-dim: rgba(0,168,95,0.1);
+  --accent-glow: rgba(0,168,95,0.22);
+  --orange: #D94F15;
+  --blue: #2278C7;
+  --text: #1A2332;
+  --muted: #5A6A7A;
+  --border: rgba(0,0,0,0.09);
+  --card: rgba(0,0,0,0.03);
+  --nav-bg: rgba(244,247,242,0.92);
+  --grid-line: rgba(0,168,95,0.025);
+  --shadow: 0 8px 32px rgba(0,0,0,0.12);
+}
+
 html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
@@ -35,6 +61,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
   overflow-x: hidden;
+  transition: background 0.35s, color 0.35s;
 }
 a { color: inherit; text-decoration: none; }
 
@@ -46,8 +73,9 @@ a { color: inherit; text-decoration: none; }
   position: fixed; top: 0; left: 0;
   pointer-events: none; z-index: 9999;
   transition: transform 0.15s ease;
-  mix-blend-mode: screen;
+  mix-blend-mode: multiply;
 }
+[data-theme="dark"] .cursor { mix-blend-mode: screen; }
 .cursor-ring {
   width: 36px; height: 36px;
   border: 1px solid rgba(0,217,126,0.5);
@@ -55,36 +83,59 @@ a { color: inherit; text-decoration: none; }
   position: fixed; top: 0; left: 0;
   pointer-events: none; z-index: 9998;
   transition: transform 0.35s ease, opacity 0.3s;
-  mix-blend-mode: screen;
+  mix-blend-mode: multiply;
 }
+[data-theme="dark"] .cursor-ring { mix-blend-mode: screen; }
+[data-theme="light"] .cursor-ring { border-color: rgba(0,168,95,0.5); }
 
 /* ===== GRID NOISE OVERLAY ===== */
 body::before {
   content: '';
   position: fixed; inset: 0;
   background-image:
-    linear-gradient(rgba(0,217,126,0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,217,126,0.015) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 60px 60px;
   pointer-events: none; z-index: 0;
 }
+
+/* ===== THEME TOGGLE ===== */
+.theme-toggle {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  transition: all 0.3s;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle .toggle-icon { font-size: 14px; transition: transform 0.4s; }
+.theme-toggle:hover .toggle-icon { transform: rotate(20deg); }
 
 /* ===== NAV ===== */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   padding: 18px 5%;
   display: flex; justify-content: space-between; align-items: center;
-  background: rgba(7,10,15,0.85);
+  background: var(--nav-bg);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
-  transition: padding 0.3s;
+  transition: padding 0.3s, background 0.35s;
 }
 .nav-logo {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 22px; letter-spacing: 0.1em;
   color: var(--accent);
 }
-.nav-links { display: flex; gap: 36px; }
+.nav-links { display: flex; gap: 36px; align-items: center; }
 .nav-links a {
   font-size: 13px; font-weight: 500; letter-spacing: 0.08em;
   color: var(--muted); transition: color 0.2s;
@@ -95,7 +146,8 @@ nav {
   background: var(--accent); color: var(--bg) !important;
   padding: 8px 20px; border-radius: 6px; font-weight: 600 !important;
 }
-.nav-cta:hover { background: #00f590 !important; color: var(--bg) !important; }
+.nav-cta:hover { filter: brightness(1.1); color: var(--bg) !important; }
+.nav-right { display: flex; align-items: center; gap: 14px; }
 .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
 .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
 
@@ -113,6 +165,7 @@ nav {
   pointer-events: none;
   animation: pulse-glow 6s ease-in-out infinite;
 }
+[data-theme="light"] .hero-glow { background: radial-gradient(circle, rgba(0,168,95,0.07) 0%, transparent 65%); }
 .hero-glow2 {
   position: absolute; bottom: -200px; left: -100px;
   width: 600px; height: 600px;
@@ -129,12 +182,8 @@ nav {
   color: var(--accent); letter-spacing: 0.15em; margin-bottom: 20px;
   opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
 }
-.hero-eyebrow::before {
-  content: ''; width: 32px; height: 1px; background: var(--accent);
-}
-.hero-eyebrow::after {
-  content: ''; width: 32px; height: 1px; background: var(--accent);
-}
+.hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--accent); }
+.hero-eyebrow::after  { content: ''; width: 32px; height: 1px; background: var(--accent); }
 .hero-name {
   font-family: 'Bebas Neue', sans-serif;
   font-size: clamp(56px, 9vw, 120px);
@@ -145,7 +194,7 @@ nav {
 .hero-name span { color: var(--accent); }
 .hero-role {
   font-size: clamp(16px, 2.5vw, 22px); font-weight: 300;
-  color: var(--muted); margin-top: 16px; max-width: 600px;
+  color: var(--muted); margin-top: 16px; max-width: 640px;
   opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
 }
 .hero-role strong { color: var(--text); font-weight: 600; }
@@ -159,7 +208,7 @@ nav {
   font-weight: 700; font-size: 14px; letter-spacing: 0.05em;
   transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;
 }
-.btn-primary:hover { background: #00f590; transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,217,126,0.3); }
+.btn-primary:hover { filter: brightness(1.08); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,217,126,0.3); }
 .btn-secondary {
   border: 1px solid var(--border); color: var(--text);
   padding: 14px 32px; border-radius: 8px;
@@ -225,6 +274,7 @@ section { padding: 100px 5%; position: relative; z-index: 1; }
 .about-card {
   background: var(--card); border: 1px solid var(--border);
   border-radius: 20px; padding: 36px; position: relative; overflow: hidden;
+  box-shadow: var(--shadow);
 }
 .about-card::before {
   content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
@@ -250,9 +300,10 @@ section { padding: 100px 5%; position: relative; z-index: 1; }
 .skill-card {
   background: var(--bg3); border: 1px solid var(--border);
   border-radius: 16px; padding: 28px;
-  transition: border-color 0.3s, transform 0.3s;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
 }
-.skill-card:hover { border-color: rgba(0,217,126,0.4); transform: translateY(-4px); }
+.skill-card:hover { border-color: rgba(0,217,126,0.4); transform: translateY(-4px); box-shadow: var(--shadow); }
+[data-theme="light"] .skill-card:hover { border-color: rgba(0,168,95,0.4); }
 .skill-icon {
   width: 44px; height: 44px; border-radius: 12px;
   background: var(--accent-dim); border: 1px solid var(--accent-glow);
@@ -268,6 +319,7 @@ section { padding: 100px 5%; position: relative; z-index: 1; }
   background: rgba(255,255,255,0.04); border: 1px solid var(--border);
   color: var(--muted); padding: 4px 10px; border-radius: 4px;
 }
+[data-theme="light"] .skill-pill { background: rgba(0,0,0,0.04); }
 /* Skill bars */
 .skill-bars { margin-top: 60px; max-width: 700px; margin-left: auto; margin-right: auto; }
 .skill-bar-item { margin-bottom: 20px; }
@@ -339,11 +391,13 @@ section { padding: 100px 5%; position: relative; z-index: 1; }
   opacity: 0; transition: opacity 0.4s;
 }
 .project-card:hover { border-color: rgba(0,217,126,0.4); transform: translateY(-6px); }
+[data-theme="light"] .project-card:hover { border-color: rgba(0,168,95,0.4); }
 .project-card:hover::after { opacity: 1; }
 .project-num {
   font-family: 'Bebas Neue', sans-serif; font-size: 48px;
   color: rgba(0,217,126,0.12); line-height: 1; margin-bottom: 12px;
 }
+[data-theme="light"] .project-num { color: rgba(0,168,95,0.15); }
 .project-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
 .project-desc { font-size: 13.5px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -352,6 +406,7 @@ section { padding: 100px 5%; position: relative; z-index: 1; }
   background: rgba(255,255,255,0.04); border: 1px solid var(--border);
   color: var(--muted); padding: 3px 9px; border-radius: 4px;
 }
+[data-theme="light"] .ptag { background: rgba(0,0,0,0.04); }
 
 /* ===== ACHIEVEMENTS ===== */
 .achieve-section { background: var(--bg); }
@@ -377,9 +432,10 @@ section { padding: 100px 5%; position: relative; z-index: 1; }
 .cert-card {
   background: var(--bg3); border: 1px solid var(--border);
   border-radius: 16px; padding: 28px; display: flex; gap: 18px; align-items: flex-start;
-  transition: border-color 0.3s;
+  transition: border-color 0.3s, transform 0.3s;
 }
-.cert-card:hover { border-color: rgba(0,217,126,0.4); }
+.cert-card:hover { border-color: rgba(0,217,126,0.4); transform: translateY(-3px); }
+[data-theme="light"] .cert-card:hover { border-color: rgba(0,168,95,0.4); }
 .cert-icon {
   width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
   background: var(--accent-dim); border: 1px solid var(--accent-glow);
@@ -391,16 +447,11 @@ section { padding: 100px 5%; position: relative; z-index: 1; }
 
 /* ===== CONTACT ===== */
 .contact-section { background: var(--bg); }
-.contact-inner {
-  max-width: 700px; margin: 0 auto; text-align: center;
-}
+.contact-inner { max-width: 700px; margin: 0 auto; text-align: center; }
 .contact-inner .section-label { justify-content: center; }
 .contact-inner .section-title { text-align: center; }
 .contact-inner .section-sub { margin-left: auto; margin-right: auto; text-align: center; }
-.contact-links {
-  display: flex; justify-content: center; flex-wrap: wrap; gap: 16px;
-  margin-top: 36px;
-}
+.contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 36px; }
 .contact-link {
   display: flex; align-items: center; gap: 10px;
   background: var(--bg3); border: 1px solid var(--border);
@@ -437,6 +488,7 @@ footer span { color: var(--accent); }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
   .hero { padding-top: 100px; }
   .cursor, .cursor-ring { display: none; }
+  .theme-toggle .toggle-label { display: none; }
 }
 @media (max-width: 480px) {
   .hero-metrics { grid-template-columns: repeat(2, 1fr); }
@@ -462,11 +514,18 @@ footer span { color: var(--accent); }
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
     <a href="#achievements">Achievements</a>
+    <a href="#certifications">Certs</a>
     <a href="https://www.thebughacker.com" target="_blank" rel="noopener noreferrer">Blog</a>
     <a href="#contact" class="nav-cta">Hire Me</a>
   </div>
-  <div class="hamburger" id="hamburger">
-    <span></span><span></span><span></span>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <span class="toggle-icon" id="toggleIcon">🌙</span>
+      <span class="toggle-label" id="toggleLabel">LIGHT</span>
+    </button>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
   </div>
 </nav>
 
@@ -474,11 +533,11 @@ footer span { color: var(--accent); }
 <section class="hero" id="home">
   <div class="hero-glow"></div>
   <div class="hero-glow2"></div>
-  <div class="hero-eyebrow">SENIOR QA ENGINEER &nbsp;·&nbsp; SDET &nbsp;·&nbsp; AI TEST AUTOMATION</div>
+  <div class="hero-eyebrow">SENIOR QA AUTOMATION ENGINEER &nbsp;·&nbsp; SDET &nbsp;·&nbsp; AI TEST AUTOMATION</div>
   <h1 class="hero-name">ASIF<br><span>NAZIR</span><br>ANSARI</h1>
   <p class="hero-role">
-    <strong>4+ years</strong> building bulletproof software through Playwright automation,<br>
-    AI/LLM test engineering, and SaaS quality strategy.
+    <strong>5.5+ years</strong> building bulletproof software through Playwright &amp; Cypress automation,<br>
+    AI/LLM test engineering, and SaaS quality strategy across 8+ applications.
   </p>
   <div class="hero-actions">
     <a href="#experience" class="btn-primary">
@@ -492,20 +551,20 @@ footer span { color: var(--accent); }
   </div>
   <div class="hero-metrics">
     <div class="metric-item">
-      <div class="metric-val">4+</div>
+      <div class="metric-val">5.5+</div>
       <div class="metric-lbl">Years Experience</div>
     </div>
     <div class="metric-item">
+      <div class="metric-val">750+</div>
+      <div class="metric-lbl">Test Scenarios</div>
+    </div>
+    <div class="metric-item">
       <div class="metric-val">70%</div>
-      <div class="metric-lbl">Faster Test Runs</div>
+      <div class="metric-lbl">Faster Regression</div>
     </div>
     <div class="metric-item">
-      <div class="metric-val">180+</div>
-      <div class="metric-lbl">Bugs Caught</div>
-    </div>
-    <div class="metric-item">
-      <div class="metric-val">75%</div>
-      <div class="metric-lbl">API Coverage</div>
+      <div class="metric-val">8+</div>
+      <div class="metric-lbl">SaaS Apps Tested</div>
     </div>
   </div>
   <div class="scroll-hint">
@@ -523,17 +582,18 @@ footer span { color: var(--accent); }
   </div>
   <div class="about-grid reveal">
     <div class="about-text">
-      <p>I'm a <strong>Senior QA Engineer & SDET</strong> with 4+ years of experience turning complex SaaS products into rock-solid, release-ready software. I specialize in <strong>Playwright (JavaScript)</strong> test automation, API quality engineering, and — increasingly — validating AI/LLM systems that most QA engineers don't even know how to approach yet.</p>
-      <p>At <strong>BRIQ</strong>, I built the automation infrastructure from the ground up: Playwright frameworks, GitLab CI/CD pipelines, Postman API suites, and an LLM evaluation framework that validates AI chatbot outputs dynamically using OpenAI and Gemini APIs.</p>
+      <p>I'm a <strong>Senior QA Automation Engineer / SDET</strong> with 5.5+ years of experience turning complex SaaS products into rock-solid, release-ready software. I specialise in <strong>Playwright with TypeScript/JavaScript</strong>, Cypress, API automation, and BDD Cucumber frameworks — validating AI/LLM-based workflows using OpenAI and Gemini APIs.</p>
+      <p>At <strong>BRIQ</strong>, I built and scaled the automation infrastructure from the ground up: Playwright frameworks across 8+ SaaS and AI-based applications, GitLab CI/CD pipelines, Postman API suites, and an LLM evaluation framework that validates AI chatbot outputs dynamically. I also leverage <strong>Cursor AI</strong> and AI-assisted workflows to accelerate test development.</p>
       <p>I believe quality isn't a checkbox at the end of a sprint — it's an <strong>engineering discipline</strong> that starts at story refinement and ends at production monitoring.</p>
       <div class="about-tags">
-        <span class="tag">Playwright (JS)</span>
+        <span class="tag">Playwright (TS/JS)</span>
         <span class="tag">Cypress</span>
         <span class="tag">Postman</span>
         <span class="tag orange">AI/LLM Testing</span>
         <span class="tag orange">FinTech</span>
         <span class="tag blue">CI/CD</span>
         <span class="tag blue">SaaS</span>
+        <span class="tag">BDD Cucumber</span>
       </div>
     </div>
     <div class="about-card">
@@ -544,7 +604,7 @@ footer span { color: var(--accent); }
       </div>
       <div class="info-row">
         <span class="info-key">Experience</span>
-        <span class="info-val green">4+ Years</span>
+        <span class="info-val green">5.5+ Years</span>
       </div>
       <div class="info-row">
         <span class="info-key">Current Role</span>
@@ -560,7 +620,7 @@ footer span { color: var(--accent); }
       </div>
       <div class="info-row">
         <span class="info-key">Domain</span>
-        <span class="info-val">SaaS · FinTech · ERP</span>
+        <span class="info-val">SaaS · FinTech · ERP · AI</span>
       </div>
       <div class="info-row">
         <span class="info-key">Education</span>
@@ -584,13 +644,15 @@ footer span { color: var(--accent); }
   <div class="skills-grid reveal">
     <div class="skill-card">
       <div class="skill-icon">🎭</div>
-      <h3>Test Automation</h3>
+      <h3>Test Automation & SDET</h3>
       <div class="skill-items">
-        <span class="skill-pill">Playwright (JS)</span>
+        <span class="skill-pill">Playwright (TS/JS)</span>
         <span class="skill-pill">Cypress</span>
+        <span class="skill-pill">TypeScript</span>
         <span class="skill-pill">JavaScript</span>
         <span class="skill-pill">Page Object Model</span>
         <span class="skill-pill">BDD / Cucumber</span>
+        <span class="skill-pill">Data-Driven Framework</span>
       </div>
     </div>
     <div class="skill-card">
@@ -598,10 +660,10 @@ footer span { color: var(--accent); }
       <h3>API Testing</h3>
       <div class="skill-items">
         <span class="skill-pill">Postman</span>
-        <span class="skill-pill">Newman</span>
         <span class="skill-pill">REST APIs</span>
         <span class="skill-pill">Contract Testing</span>
         <span class="skill-pill">Schema Validation</span>
+        <span class="skill-pill">API Automation Scripts</span>
       </div>
     </div>
     <div class="skill-card">
@@ -609,10 +671,11 @@ footer span { color: var(--accent); }
       <h3>AI / LLM Testing</h3>
       <div class="skill-items">
         <span class="skill-pill">OpenAI API</span>
-        <span class="skill-pill">Gemini</span>
+        <span class="skill-pill">Gemini API</span>
         <span class="skill-pill">Chatbot QA</span>
-        <span class="skill-pill">Prompt Testing</span>
         <span class="skill-pill">LLM Evaluation</span>
+        <span class="skill-pill">Cursor AI</span>
+        <span class="skill-pill">AI-Assisted Test Creation</span>
       </div>
     </div>
     <div class="skill-card">
@@ -622,7 +685,7 @@ footer span { color: var(--accent); }
         <span class="skill-pill">GitLab CI/CD</span>
         <span class="skill-pill">Git</span>
         <span class="skill-pill">Slack Reporting</span>
-        <span class="skill-pill">Docker (basic)</span>
+        <span class="skill-pill">Scheduled Regression</span>
       </div>
     </div>
     <div class="skill-card">
@@ -630,20 +693,23 @@ footer span { color: var(--accent); }
       <h3>Testing Types</h3>
       <div class="skill-items">
         <span class="skill-pill">Regression</span>
+        <span class="skill-pill">Functional</span>
         <span class="skill-pill">Smoke &amp; Sanity</span>
         <span class="skill-pill">Integration</span>
         <span class="skill-pill">System &amp; UAT</span>
-        <span class="skill-pill">Exploratory</span>
+        <span class="skill-pill">GUI / UI-UX</span>
+        <span class="skill-pill">Non-Functional</span>
       </div>
     </div>
     <div class="skill-card">
       <div class="skill-icon orange-bg">📋</div>
-      <h3>Management Tools</h3>
+      <h3>Tools &amp; Methodologies</h3>
       <div class="skill-items">
         <span class="skill-pill">Jira</span>
         <span class="skill-pill">ClickUp</span>
-        <span class="skill-pill">SQL</span>
+        <span class="skill-pill">Basic SQL</span>
         <span class="skill-pill">Agile / Scrum</span>
+        <span class="skill-pill">SDLC / STLC</span>
       </div>
     </div>
   </div>
@@ -651,7 +717,7 @@ footer span { color: var(--accent); }
   <!-- Skill Bars -->
   <div class="skill-bars reveal" style="margin-top:60px">
     <div class="skill-bar-item">
-      <div class="skill-bar-top"><span class="skill-bar-name">Playwright (JavaScript)</span><span class="skill-bar-pct">95%</span></div>
+      <div class="skill-bar-top"><span class="skill-bar-name">Playwright (TypeScript / JavaScript)</span><span class="skill-bar-pct">95%</span></div>
       <div class="bar-track"><div class="bar-fill" data-w="95"></div></div>
     </div>
     <div class="skill-bar-item">
@@ -667,8 +733,12 @@ footer span { color: var(--accent); }
       <div class="bar-track"><div class="bar-fill" data-w="78"></div></div>
     </div>
     <div class="skill-bar-item">
-      <div class="skill-bar-top"><span class="skill-bar-name">AI / LLM Test Automation</span><span class="skill-bar-pct">72%</span></div>
-      <div class="bar-track"><div class="bar-fill" data-w="72"></div></div>
+      <div class="skill-bar-top"><span class="skill-bar-name">AI / LLM Test Automation</span><span class="skill-bar-pct">80%</span></div>
+      <div class="bar-track"><div class="bar-fill" data-w="80"></div></div>
+    </div>
+    <div class="skill-bar-item">
+      <div class="skill-bar-top"><span class="skill-bar-name">BDD Cucumber Framework</span><span class="skill-bar-pct">82%</span></div>
+      <div class="bar-track"><div class="bar-fill" data-w="82"></div></div>
     </div>
   </div>
 </section>
@@ -678,10 +748,11 @@ footer span { color: var(--accent); }
   <div class="reveal">
     <div class="section-label">MY JOURNEY</div>
     <h2 class="section-title">EXPERIENCE</h2>
-    <p class="section-sub">From manual testing to architecting AI-powered QA frameworks.</p>
+    <p class="section-sub">From manual testing to architecting AI-powered QA frameworks across 8+ applications.</p>
   </div>
   <div class="timeline">
 
+    <!-- Senior QA Engineer -->
     <div class="exp-item">
       <div class="exp-dot"></div>
       <div class="exp-header">
@@ -690,13 +761,15 @@ footer span { color: var(--accent); }
       </div>
       <div class="exp-company">BRIQ — Spend Management & FinTech SaaS</div>
       <ul class="exp-bullets">
-        <li>Architected end-to-end <strong>Playwright (JavaScript)</strong> automation framework across 4 SaaS product lines — Spend Management, AI Chatbots, Timekeeping, and Invoice/ERP — covering <strong>250+ test scenarios</strong>.</li>
-        <li>Automated complex user workflows, role-based access controls, and business-critical financial scenarios, significantly improving regression reliability.</li>
-        <li><strong>Pioneered AI-assisted QA</strong> by integrating OpenAI and Gemini APIs to generate dynamic test inputs and validate non-deterministic chatbot responses — establishing the team's first LLM evaluation framework.</li>
-        <li>Integrated Playwright with <strong>GitLab CI/CD</strong> pipelines — daily scheduled regression runs with real-time Slack reporting, shifting defect detection 3–5 days earlier per release cycle.</li>
+        <li>Built and scaled <strong>Playwright automation framework</strong> using JavaScript and TypeScript, POM, and BDD Cucumber across <strong>8+ SaaS and AI-based applications</strong>.</li>
+        <li>Automated <strong>750+ test scenarios</strong>, reducing manual regression effort by 70%.</li>
+        <li>Validated AI/LLM workflows using <strong>OpenAI and Gemini APIs</strong> for chatbot response testing.</li>
+        <li>Integrated automation suites with <strong>GitLab CI/CD</strong> for scheduled regression and Slack-based test reporting for early defect detection.</li>
+        <li>Used <strong>Cursor AI and AI-assisted workflows</strong> to speed up test development and code reviews.</li>
       </ul>
     </div>
 
+    <!-- QA Engineer -->
     <div class="exp-item">
       <div class="exp-dot"></div>
       <div class="exp-header">
@@ -705,13 +778,14 @@ footer span { color: var(--accent); }
       </div>
       <div class="exp-company">BRIQ — Spend Management & FinTech SaaS</div>
       <ul class="exp-bullets">
-        <li>Automated <strong>60% of regression suite</strong> using Cypress &amp; Playwright (JavaScript) — cutting execution from ~6 hours to under 2 hours (<strong>70% reduction</strong>), enabling daily CI/CD releases.</li>
+        <li>Automated <strong>60% of regression tests</strong> using Cypress &amp; Playwright (JavaScript) — reducing execution time from <strong>6h to under 2h (70% reduction)</strong> and enabling daily CI/CD releases.</li>
         <li>Covered full testing spectrum: functional, non-functional, GUI, smoke, sanity, regression, integration, system, and API testing across all product modules.</li>
         <li>Detected and documented <strong>180+ critical bugs</strong> across web and API layers using Postman, ClickUp, and Jira.</li>
-        <li>Improved API test coverage to <strong>55–75%</strong> using Postman collections and Newman-integrated CI scripts.</li>
+        <li>Improved API test coverage to <strong>55%</strong> with Postman collections and automated scripts, increasing test reliability.</li>
       </ul>
     </div>
 
+    <!-- Implementation Manager & QA Engineer -->
     <div class="exp-item">
       <div class="exp-dot"></div>
       <div class="exp-header">
@@ -720,22 +794,40 @@ footer span { color: var(--accent); }
       </div>
       <div class="exp-company">BRIQ — Spend Management & FinTech SaaS</div>
       <ul class="exp-bullets">
-        <li>Designed and executed detailed test plans, performing manual testing for custom client features before Cypress automation scripting.</li>
-        <li>Improved QA coverage using client feedback — reducing <strong>UAT defects by 40%</strong> and increasing client satisfaction scores.</li>
-        <li>Led cross-functional teams for enterprise client onboarding; served as QA liaison in direct client-facing meetings.</li>
+        <li>Demonstrated a deep understanding of the SaaS product and its technical architecture.</li>
+        <li>Designed and executed detailed test plans, performing manual testing for custom client features before Cypress automation.</li>
+        <li>Improved QA coverage using client feedback — reducing <strong>UAT defects by 40%</strong> and increasing client satisfaction.</li>
+        <li>Built strong client relationships and led cross-functional teams for project delivery and onboarding.</li>
       </ul>
     </div>
 
+    <!-- Customer Support Executive & Manual Tester -->
     <div class="exp-item">
       <div class="exp-dot"></div>
       <div class="exp-header">
         <span class="exp-title">Customer Support Executive &amp; Manual Tester</span>
-        <span class="exp-badge">Jan 2022 – Aug 2022</span>
+        <span class="exp-badge">Feb 2022 – Aug 2022</span>
       </div>
       <div class="exp-company">Swipez (Opus Net Pvt Ltd)</div>
       <ul class="exp-bullets">
-        <li>Dual role: customer-facing support + manual testing. Managed 100+ client accounts while performing functional and regression testing.</li>
-        <li>Logged and tracked defects using structured test scenarios and real customer data, reducing production defects.</li>
+        <li>Served as the first point of contact for customers while simultaneously performing manual testing of core product features.</li>
+        <li>Managed <strong>100+ client accounts</strong> while supporting product validation activities.</li>
+        <li>Played a dual role bridging customer issues and internal quality validation, reducing production defects.</li>
+        <li>Logged, tracked, and verified defects using structured test scenarios and real customer data.</li>
+        <li>Validated new releases through functional, regression, and exploratory testing.</li>
+      </ul>
+    </div>
+
+    <!-- Pre-Sales Associate & Business Development Trainee -->
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-header">
+        <span class="exp-title">Pre-Sales Associate &amp; Business Development Trainee</span>
+        <span class="exp-badge">Aug 2020 – Jan 2022</span>
+      </div>
+      <div class="exp-company">BYJU'S — The Learning App</div>
+      <ul class="exp-bullets">
+        <li>Developed strong client communication, CRM management, and consultative selling skills applied throughout subsequent client-facing QA roles.</li>
       </ul>
     </div>
 
@@ -753,9 +845,10 @@ footer span { color: var(--accent); }
     <div class="project-card">
       <div class="project-num">01</div>
       <div class="project-title">Playwright CI/CD Regression Suite</div>
-      <div class="project-desc">End-to-end JavaScript Playwright framework integrated with GitLab CI/CD pipelines. Daily scheduled regression runs with real-time Slack reporting. Reduced test execution time by 70%, covering 250+ scenarios across 4 SaaS product lines.</div>
+      <div class="project-desc">End-to-end TypeScript/JavaScript Playwright framework integrated with GitLab CI/CD pipelines, POM and BDD Cucumber. Daily scheduled regression runs with real-time Slack reporting across 8+ SaaS and AI-based applications — automating 750+ test scenarios and reducing regression effort by 70%.</div>
       <div class="project-tags">
-        <span class="ptag">Playwright (JS)</span>
+        <span class="ptag">Playwright (TS/JS)</span>
+        <span class="ptag">BDD Cucumber</span>
         <span class="ptag">GitLab CI/CD</span>
         <span class="ptag">Slack API</span>
         <span class="ptag">SaaS</span>
@@ -764,34 +857,34 @@ footer span { color: var(--accent); }
     <div class="project-card">
       <div class="project-num">02</div>
       <div class="project-title">LLM Chatbot QA Framework</div>
-      <div class="project-desc">AI-assisted testing system integrating OpenAI and Gemini APIs to dynamically generate conversation test inputs and validate chatbot responses via semantic comparison — the team's first non-deterministic test validation framework for AI products.</div>
+      <div class="project-desc">AI-assisted testing system integrating OpenAI and Gemini APIs to validate chatbot responses for non-deterministic AI/LLM workflows. Used Cursor AI to accelerate test development — establishing the team's first LLM evaluation framework for AI-based applications.</div>
       <div class="project-tags">
         <span class="ptag">OpenAI API</span>
         <span class="ptag">Gemini</span>
-        <span class="ptag">AI Testing</span>
+        <span class="ptag">Cursor AI</span>
         <span class="ptag">LLM Evaluation</span>
       </div>
     </div>
     <div class="project-card">
       <div class="project-num">03</div>
-      <div class="project-title">API Coverage Expansion (75%)</div>
-      <div class="project-desc">Postman collections + Newman CI integration achieving 75% API test coverage from near zero. Covers contract tests, schema validation, auth edge cases, and multi-currency financial boundary testing for FinTech product lines.</div>
+      <div class="project-title">API Coverage Expansion (55%)</div>
+      <div class="project-desc">Postman collections with automated scripts achieving 55% API test coverage. Covers contract tests, schema validation, auth edge cases, and multi-currency financial boundary testing — integrated into daily CI/CD to increase test reliability and catch regressions early.</div>
       <div class="project-tags">
         <span class="ptag">Postman</span>
-        <span class="ptag">Newman</span>
         <span class="ptag">REST API</span>
+        <span class="ptag">API Automation</span>
         <span class="ptag">FinTech</span>
       </div>
     </div>
     <div class="project-card">
       <div class="project-num">04</div>
-      <div class="project-title">Financial Data Validation Suite</div>
-      <div class="project-desc">Automated test suite for bank statement reconciliation, payback validation, and invoice amount verification. Uses decimal-precision assertions and database-level checks to ensure financial accuracy to 4 decimal places across multi-currency transactions.</div>
+      <div class="project-title">Cypress Regression Automation</div>
+      <div class="project-desc">Automated 60% of the regression suite using Cypress & Playwright (JavaScript) — cutting test execution from ~6 hours to under 2 hours. Enabled daily CI/CD releases and covered the full spectrum from smoke to system-level testing across all product modules.</div>
       <div class="project-tags">
+        <span class="ptag">Cypress</span>
         <span class="ptag">Playwright</span>
-        <span class="ptag">SQL</span>
-        <span class="ptag">ERP Testing</span>
-        <span class="ptag">FinTech</span>
+        <span class="ptag">JavaScript</span>
+        <span class="ptag">CI/CD</span>
       </div>
     </div>
   </div>
@@ -811,9 +904,9 @@ footer span { color: var(--accent); }
       <div class="achieve-desc">Reduced test execution from ~6 hours to under 2 hours through Playwright + Cypress automation</div>
     </div>
     <div class="achieve-card">
-      <div class="achieve-num">60%</div>
-      <div class="achieve-title">Suite Automated</div>
-      <div class="achieve-desc">Automated 60% of full regression suite enabling daily CI/CD releases without bottlenecks</div>
+      <div class="achieve-num">750+</div>
+      <div class="achieve-title">Test Scenarios</div>
+      <div class="achieve-desc">Automated 750+ test scenarios across 8+ SaaS and AI-based applications, enabling daily CI/CD releases</div>
     </div>
     <div class="achieve-card">
       <div class="achieve-num">180+</div>
@@ -821,9 +914,9 @@ footer span { color: var(--accent); }
       <div class="achieve-desc">Critical bugs caught across web and API layers — all with full reproduction steps and risk classification</div>
     </div>
     <div class="achieve-card">
-      <div class="achieve-num">75%</div>
+      <div class="achieve-num">55%</div>
       <div class="achieve-title">API Coverage</div>
-      <div class="achieve-desc">Grew API test coverage using Postman + Newman CI, catching contract violations before production</div>
+      <div class="achieve-desc">Grew API test coverage using Postman collections and automated scripts, catching contract violations early</div>
     </div>
     <div class="achieve-card">
       <div class="achieve-num">40%</div>
@@ -831,9 +924,9 @@ footer span { color: var(--accent); }
       <div class="achieve-desc">Reduced UAT-escaping defects by closing feedback loop between client sessions and QA backlog</div>
     </div>
     <div class="achieve-card">
-      <div class="achieve-num">4+</div>
-      <div class="achieve-title">SaaS Products</div>
-      <div class="achieve-desc">End-to-end QA ownership across Spend Management, AI Chatbots, Timekeeping, and Invoice/ERP</div>
+      <div class="achieve-num">8+</div>
+      <div class="achieve-title">SaaS Apps Tested</div>
+      <div class="achieve-desc">End-to-end QA ownership across Spend Management, AI Chatbots, Timekeeping, Invoice/ERP, and more</div>
     </div>
   </div>
 </section>
@@ -865,9 +958,17 @@ footer span { color: var(--accent); }
     <div class="cert-card">
       <div class="cert-icon">🤖</div>
       <div>
-        <div class="cert-title">AI-Assisted Test Automation</div>
-        <div class="cert-issuer">Practical Experience · BRIQ</div>
-        <div class="cert-note">Hands-on integration of OpenAI and Gemini APIs into production test frameworks for LLM chatbot validation and non-deterministic output testing.</div>
+        <div class="cert-title">Claude Code in Action</div>
+        <div class="cert-issuer">Anthropic · Claude AI</div>
+        <div class="cert-note">Hands-on certification in using Claude Code for AI-assisted development, code generation, and intelligent test automation workflows.</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🔌</div>
+      <div>
+        <div class="cert-title">API Test Automation with Postman</div>
+        <div class="cert-issuer">Postman · Advanced Certification</div>
+        <div class="cert-note">Advanced API test automation covering collections, scripts, CI integration, and automated reporting pipelines with Postman.</div>
       </div>
     </div>
   </div>
@@ -889,16 +990,16 @@ footer span { color: var(--accent); }
         +91 9370845247
       </a>
       <a href="https://www.linkedin.com/in/i-asifansari" target="_blank" rel="noopener noreferrer" class="contact-link">
-        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 23.2 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         LinkedIn Profile
+      </a>
+      <a href="https://i-asifansari.github.io/" target="_blank" rel="noopener noreferrer" class="contact-link">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        GitHub / Portfolio
       </a>
       <a href="https://www.thebughacker.com" target="_blank" rel="noopener noreferrer" class="contact-link">
         <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.721 12.752a9.711 9.711 0 0 0-.945-5.003 12.754 12.754 0 0 1-4.339 2.708 18.991 18.991 0 0 1-.214 4.772 17.165 17.165 0 0 0 5.498-2.477ZM14.634 15.55a17.324 17.324 0 0 0 .332-4.647c-.952.227-1.945.347-2.966.347-1.021 0-2.014-.12-2.966-.347a17.515 17.515 0 0 0 .332 4.647 17.385 17.385 0 0 0 5.268 0ZM9.772 17.119a18.963 18.963 0 0 0 4.456 0A17.182 17.182 0 0 1 12 21.724a17.18 17.18 0 0 1-2.228-4.605ZM7.777 15.23a18.87 18.87 0 0 1-.214-4.774 12.753 12.753 0 0 1-4.34-2.708 9.711 9.711 0 0 0-.944 5.004 17.165 17.165 0 0 0 5.498 2.477ZM21.356 14.752a9.765 9.765 0 0 1-7.478 6.817 18.64 18.64 0 0 0 1.988-4.718 18.627 18.627 0 0 0 5.49-2.098ZM2.644 14.752c1.682.971 3.53 1.688 5.49 2.099a18.64 18.64 0 0 0 1.988 4.718 9.765 9.765 0 0 1-7.478-6.816ZM13.878 2.43a9.755 9.755 0 0 1 6.116 3.986 11.267 11.267 0 0 1-3.746 2.504 18.63 18.63 0 0 0-2.37-6.49ZM12 2.276a17.152 17.152 0 0 1 2.805 7.121c-.897.23-1.837.353-2.805.353-.968 0-1.908-.122-2.805-.353A17.151 17.151 0 0 1 12 2.276ZM10.122 2.43a18.629 18.629 0 0 0-2.37 6.49 11.266 11.266 0 0 1-3.746-2.504 9.754 9.754 0 0 1 6.116-3.985Z"/></svg>
         Personal Blog
-      </a>
-      <a href="https://github.com/asifansari" target="_blank" rel="noopener noreferrer" class="contact-link">
-        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-        GitHub
       </a>
     </div>
   </div>
@@ -906,8 +1007,8 @@ footer span { color: var(--accent); }
 
 <!-- FOOTER -->
 <footer>
-  <div>Built with ♥ · <span>Asif Nazir Ansari</span> · Senior QA Engineer &amp; SDET · Nagpur, India</div>
-  <div style="margin-top:8px;opacity:0.5">Playwright · Cypress · JavaScript · AI/LLM Testing · SaaS · FinTech</div>
+  <div>Built with ♥ · <span>Asif Nazir Ansari</span> · Senior QA Automation Engineer &amp; SDET · Nagpur, India</div>
+  <div style="margin-top:8px;opacity:0.5">Playwright · Cypress · TypeScript · JavaScript · AI/LLM Testing · SaaS · FinTech</div>
 </footer>
 
 <script>
@@ -925,6 +1026,35 @@ function animCursor() {
 }
 animCursor();
 
+// ── Theme Toggle ───────────────────────────────────────────────────────────
+const html = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+const toggleIcon  = document.getElementById('toggleIcon');
+const toggleLabel = document.getElementById('toggleLabel');
+
+// Restore saved preference
+const savedTheme = localStorage.getItem('theme') || 'dark';
+html.setAttribute('data-theme', savedTheme);
+applyThemeUI(savedTheme);
+
+themeToggle.addEventListener('click', () => {
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  applyThemeUI(next);
+});
+
+function applyThemeUI(theme) {
+  if (theme === 'dark') {
+    toggleIcon.textContent = '🌙';
+    toggleLabel.textContent = 'LIGHT';
+  } else {
+    toggleIcon.textContent = '☀️';
+    toggleLabel.textContent = 'DARK';
+  }
+}
+
 // ── Hamburger ──────────────────────────────────────────────────────────────
 const hb = document.getElementById('hamburger');
 const nl = document.getElementById('navLinks');
@@ -936,13 +1066,8 @@ const io = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) {
       e.target.classList.add('visible');
-      // Animate skill bars when they come into view
       e.target.querySelectorAll('.bar-fill').forEach(b => {
         setTimeout(() => b.style.width = b.dataset.w + '%', 100);
-      });
-      // Animate timeline items
-      e.target.querySelectorAll && document.querySelectorAll('.exp-item').forEach((item, i) => {
-        setTimeout(() => item.classList.add('visible'), i * 120);
       });
     }
   });
@@ -955,7 +1080,7 @@ document.querySelectorAll('.exp-item').forEach(el => {
   }, { threshold: 0.1 }).observe(el);
 });
 
-// ── Skill bars standalone trigger ─────────────────────────────────────────
+// ── Skill bars trigger ─────────────────────────────────────────────────────
 const barObs = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (e.isIntersecting) {
@@ -971,9 +1096,9 @@ document.querySelectorAll('.skill-bars').forEach(el => barObs.observe(el));
 const sections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('.nav-links a');
 window.addEventListener('scroll', () => {
-  let cur = '';
-  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
-  navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + cur));
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+  navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
 });
 </script>
 </body>
